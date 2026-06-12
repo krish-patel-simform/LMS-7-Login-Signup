@@ -1,0 +1,13 @@
+@reference 'tailwindcss';
+
+.loginContainer {
+  @apply flex flex-col gap-4 p-8 border rounded-2xl shadow-2xl;
+}
+
+.loginHeader {
+  @apply text-2xl text-center;
+}
+
+.loginForm {
+  @apply flex flex-col gap-4;
+}
