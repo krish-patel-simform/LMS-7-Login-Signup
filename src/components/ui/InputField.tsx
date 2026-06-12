@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 
 type Props = {
   error?: string;
-  type: "text" | "chckbox" | "date" | "email" | "number" | "password";
+  type: "text" | "checkbox" | "date" | "email" | "number" | "password";
   label: string;
   placeholder?: string;
 };

@@ -1,10 +1,10 @@
 import "./App.css";
-import SignUp from "./components/Signup/SignUp";
+import SignupPage from "./pages/SignupPage";
 
 function App() {
   return (
     <>
-      <SignUp />
+      <SignupPage />
     </>
   );
 }

@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FieldTextarea } from "../ui/FieldTextArea";
 import { SelectField, type Option } from "../ui/SelectField";
 import { CheckboxField } from "../ui/CheckboxField";
+import { DOBPicker } from "../ui/DOBPicker";
 // import { DOBPicker } from "../ui/DOBPicker";
 
 const GENDER_OPTIONS: Option[] = [
@@ -27,13 +28,34 @@ const GENDER_OPTIONS: Option[] = [
 export default function SignUp() {
   const {
     register,
+    handleSubmit,
+    watch,
+    control,
+    reset,
     formState: { errors },
   } = useForm<SignupSchema>({
     resolver: zodResolver(signupSchema),
+    mode: "onChange",
   });
 
+  function onSubmit(data: SignupSchema) {
+    console.log(data);
+    //store in the localstorage
+    reset();
+  }
+
+  function onError(data) {
+    console.log(watch("DOB"));
+    console.log(watch("gender"));
+    console.log(data);
+  }
+
   return (
-    <div className={`${style.signupContaiiner}`}>
+    <form
+      onSubmit={handleSubmit(onSubmit, onError)}
+      className={`${style.signupContaiiner}`}
+    >
+      <h1>User Registration</h1>
       <InputField
         label="First Name"
         type="text"
@@ -86,23 +108,27 @@ export default function SignUp() {
         type="number"
         placeholder="Enter Age"
         error={errors.age?.message}
-        {...register("age")}
+        {...register("age", { valueAsNumber: true })}
       />
 
       <SelectField
+        control={control}
+        name={"gender"}
         label="Gender"
         placeholder="Select your gender"
+        error={errors.gender?.message}
         options={GENDER_OPTIONS}
       />
 
       <InputField
         label="Contact Number"
         placeholder="Enter Contact Number"
-        type="number"
+        type="text"
         error={errors.contactNumber?.message}
+        {...register("contactNumber")}
       />
 
-      {/* <DOBPicker {...register("DOB")} /> */}
+      <DOBPicker control={control} name={"DOB"} error={errors.DOB?.message} />
 
       <InputField
         label="Password"
@@ -117,11 +143,12 @@ export default function SignUp() {
         placeholder="Enter Passward Again"
         type="text"
         error={errors.confirmPassword?.message}
+        {...register("confirmPassword")}
       />
 
       <CheckboxField label="I acknowledge that I have reviewed and agree to follow the company policy." />
 
       <Button>Register</Button>
-    </div>
+    </form>
   );
 }

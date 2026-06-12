@@ -1,8 +1,8 @@
 import SignUp from "@/components/Signup/SignUp";
 
-export default function signupPage() {
+export default function SignupPage() {
   return (
-    <div>
+    <div className="w-full flex justify-center">
       <SignUp />
     </div>
   );

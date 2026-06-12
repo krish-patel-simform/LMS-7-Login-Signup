@@ -1,6 +1,6 @@
 import {
   Field,
-  FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
   FieldSet,
@@ -13,14 +13,14 @@ type Props = {
   error?: string;
 };
 
-export function FieldTextarea({ label, placeholder, error }: Props) {
+export function FieldTextarea({ label, placeholder, error, ...rest }: Props) {
   return (
-    <FieldSet className="w-full max-w-xs">
+    <FieldSet className="w-full">
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor={label}>{label}</FieldLabel>
-          <Textarea id={label} placeholder={placeholder} rows={4} />
-          <FieldDescription>{error}</FieldDescription>
+          <Textarea id={label} placeholder={placeholder} rows={4} {...rest} />
+          <FieldError>{error}</FieldError>
         </Field>
       </FieldGroup>
     </FieldSet>
