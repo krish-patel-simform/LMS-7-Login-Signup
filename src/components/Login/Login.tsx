@@ -7,8 +7,9 @@ import {
 } from "react-hook-form";
 import { loginSchema, type LoginSchema } from "./loginSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Button } from "../ui/button";
+import { fetchUser, setActiveUser } from "@/utils/utils";
 
 export default function Login() {
   const {
@@ -20,8 +21,20 @@ export default function Login() {
     mode: "onChange",
   });
 
+  const navigate = useNavigate();
+
   const onSubmit: SubmitHandler<LoginSchema> = (data) => {
     console.log(data);
+
+    const user = fetchUser(data.email);
+
+    if (!user) {
+      alert("No user exist with this email");
+      return;
+    }
+
+    setActiveUser(user.id);
+    navigate("/", { replace: true });
   };
 
   const onError: SubmitErrorHandler<LoginSchema> = (error) => {

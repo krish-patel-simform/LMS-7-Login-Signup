@@ -39,7 +39,7 @@ export function CheckboxField<T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <CheckboxUI
-          checked={field.value}
+          checked={field.value ?? false}
           onCheckedChange={(checked) => field.onChange(checked === true)}
           label={label}
           error={error}

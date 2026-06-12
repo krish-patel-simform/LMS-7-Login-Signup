@@ -1,10 +1,12 @@
 import LoginPage from "@/pages/LoginPage";
+import ProfilePage from "@/pages/ProfilePage";
 import SignupPage from "@/pages/SignupPage";
 import { createBrowserRouter, type RouteObject } from "react-router";
 
 const routes: RouteObject[] = [
   {
     path: "/",
+    Component: ProfilePage,
   },
   {
     path: "/signup",

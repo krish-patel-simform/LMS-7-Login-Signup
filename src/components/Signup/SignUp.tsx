@@ -15,6 +15,7 @@ import { DOBPicker } from "../ui/DOBPicker";
 // import { DOBPicker } from "../ui/DOBPicker";
 
 import { Link } from "react-router";
+import { storedNewUser } from "@/utils/utils";
 
 const GENDER_OPTIONS: Option[] = [
   {
@@ -44,12 +45,16 @@ export default function SignUp() {
     mode: "onChange",
     defaultValues: {
       gender: "male",
+      acceptTerms: false,
     },
   });
 
   const onSubmit: SubmitHandler<SignupSchema> = (data) => {
     console.log("data is received");
     console.log(data);
+
+    storedNewUser(data);
+
     reset();
   };
 
