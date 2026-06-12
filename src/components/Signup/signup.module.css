@@ -1,0 +1,5 @@
+@reference 'tailwindcss';
+
+.signupContaiiner {
+  @apply flex flex-col gap-4 m-auto;
+}
