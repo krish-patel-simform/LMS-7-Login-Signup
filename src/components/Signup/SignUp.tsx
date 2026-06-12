@@ -14,7 +14,7 @@ import { CheckboxField } from "../ui/CheckboxField";
 import { DOBPicker } from "../ui/DOBPicker";
 // import { DOBPicker } from "../ui/DOBPicker";
 
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { storedNewUser } from "@/utils/utils";
 
 const GENDER_OPTIONS: Option[] = [
@@ -39,7 +39,7 @@ export default function SignUp() {
     control,
     reset,
     watch,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<SignupSchema>({
     resolver: zodResolver(signupSchema),
     mode: "onChange",
@@ -49,13 +49,15 @@ export default function SignUp() {
     },
   });
 
+  const navigate = useNavigate();
+
   const onSubmit: SubmitHandler<SignupSchema> = (data) => {
     console.log("data is received");
     console.log(data);
 
     storedNewUser(data);
-
     reset();
+    navigate("/login", { replace: true });
   };
 
   const onError: SubmitErrorHandler<SignupSchema> = (error) => {
@@ -180,7 +182,7 @@ export default function SignUp() {
           Already a member login here
         </Link>
 
-        <Button>Register</Button>
+        <Button disabled={!isValid}>Register</Button>
       </form>
     </div>
   );

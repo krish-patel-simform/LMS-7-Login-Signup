@@ -24,7 +24,7 @@ export function storedNewUser(data: SignupSchema) {
   };
 
   localStorage.setItem("users", JSON.stringify([...storedUsers, newUser]));
-  setActiveUser(id);
+  //   setActiveUser(id);
 }
 
 export function fetchUser(email: string) {
@@ -33,4 +33,8 @@ export function fetchUser(email: string) {
   );
 
   return storedUsers.find((user) => user.email === email);
+}
+
+export function getActiveUser() {
+  return localStorage.getItem("activeUser");
 }
