@@ -1,4 +1,8 @@
-import { useForm } from "react-hook-form";
+import {
+  useForm,
+  type SubmitErrorHandler,
+  type SubmitHandler,
+} from "react-hook-form";
 import { Button } from "../ui/button";
 import style from "./signup.module.css";
 import { InputField } from "../ui/InputField";
@@ -9,6 +13,8 @@ import { SelectField, type Option } from "../ui/SelectField";
 import { CheckboxField } from "../ui/CheckboxField";
 import { DOBPicker } from "../ui/DOBPicker";
 // import { DOBPicker } from "../ui/DOBPicker";
+
+import { Link } from "react-router";
 
 const GENDER_OPTIONS: Option[] = [
   {
@@ -29,126 +35,148 @@ export default function SignUp() {
   const {
     register,
     handleSubmit,
-    watch,
     control,
     reset,
+    watch,
     formState: { errors },
   } = useForm<SignupSchema>({
     resolver: zodResolver(signupSchema),
     mode: "onChange",
+    defaultValues: {
+      gender: "male",
+    },
   });
 
-  function onSubmit(data: SignupSchema) {
+  const onSubmit: SubmitHandler<SignupSchema> = (data) => {
+    console.log("data is received");
     console.log(data);
-    //store in the localstorage
     reset();
-  }
+  };
 
-  function onError(data) {
-    console.log(watch("DOB"));
-    console.log(watch("gender"));
-    console.log(data);
-  }
+  const onError: SubmitErrorHandler<SignupSchema> = (error) => {
+    console.log(watch("acceptTerms"));
+    console.log(error);
+  };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit, onError)}
-      className={`${style.signupContaiiner}`}
-    >
-      <h1>User Registration</h1>
-      <InputField
-        label="First Name"
-        type="text"
-        placeholder="First Name"
-        error={errors.firstName?.message}
-        {...register("firstName")}
-      />
+    <div className={`${style.signupContaiiner}`}>
+      <h1 className={`${style.signupHeader}`}>User Registration</h1>
+      <form
+        className={`${style.signupForm}`}
+        onSubmit={handleSubmit(onSubmit, onError)}
+      >
+        <div className={`${style.signupSection}`}>
+          <InputField
+            label="First Name"
+            type="text"
+            placeholder="First Name"
+            error={errors.firstName?.message}
+            {...register("firstName")}
+          />
 
-      <InputField
-        label="Last Name"
-        type="text"
-        placeholder="Last Name"
-        error={errors.lastName?.message}
-        {...register("lastName")}
-      />
+          <InputField
+            label="Last Name"
+            type="text"
+            placeholder="Last Name"
+            error={errors.lastName?.message}
+            {...register("lastName")}
+          />
+        </div>
 
-      <InputField
-        label="Email"
-        type="email"
-        placeholder="Enter Email"
-        error={errors.email?.message}
-        {...register("email")}
-      />
+        <InputField
+          label="Email"
+          type="email"
+          placeholder="Enter Email"
+          error={errors.email?.message}
+          {...register("email")}
+        />
 
-      <InputField
-        label="City"
-        type="text"
-        placeholder="Enter City"
-        error={errors.city?.message}
-        {...register("city")}
-      />
+        <div className={`${style.signupSection}`}>
+          <InputField
+            label="City"
+            type="text"
+            placeholder="Enter City"
+            error={errors.city?.message}
+            {...register("city")}
+          />
 
-      <InputField
-        label="State"
-        type="text"
-        placeholder="Enter State"
-        error={errors.state?.message}
-        {...register("state")}
-      />
+          <InputField
+            label="State"
+            type="text"
+            placeholder="Enter State"
+            error={errors.state?.message}
+            {...register("state")}
+          />
+        </div>
 
-      <FieldTextarea
-        label="Address"
-        placeholder="EnterAddress"
-        error={errors.address?.message}
-        {...register("address")}
-      />
+        <FieldTextarea
+          label="Address"
+          placeholder="EnterAddress"
+          error={errors.address?.message}
+          {...register("address")}
+        />
+        <div className={`${style.signupSection}`}>
+          <InputField
+            label="Contact Number"
+            placeholder="Enter Contact Number"
+            type="text"
+            error={errors.contactNumber?.message}
+            {...register("contactNumber")}
+          />
+          <SelectField
+            control={control}
+            name={"gender"}
+            label="Gender"
+            placeholder="Select your gender"
+            error={errors.gender?.message}
+            options={GENDER_OPTIONS}
+          />
+        </div>
 
-      <InputField
-        label="Age"
-        type="number"
-        placeholder="Enter Age"
-        error={errors.age?.message}
-        {...register("age", { valueAsNumber: true })}
-      />
+        <div className={`${style.signupSection}`}>
+          <InputField
+            label="Age"
+            type="number"
+            placeholder="Enter Age"
+            error={errors.age?.message}
+            {...register("age", { valueAsNumber: true })}
+          />
+          <DOBPicker
+            control={control}
+            name={"DOB"}
+            error={errors.DOB?.message}
+          />
+        </div>
 
-      <SelectField
-        control={control}
-        name={"gender"}
-        label="Gender"
-        placeholder="Select your gender"
-        error={errors.gender?.message}
-        options={GENDER_OPTIONS}
-      />
+        <InputField
+          label="Password"
+          placeholder="Enter Password"
+          type="password"
+          error={errors.password?.message}
+          {...register("password")}
+        />
 
-      <InputField
-        label="Contact Number"
-        placeholder="Enter Contact Number"
-        type="text"
-        error={errors.contactNumber?.message}
-        {...register("contactNumber")}
-      />
+        <InputField
+          label="Confirm Password"
+          placeholder="Enter Passward Again"
+          type="text"
+          error={errors.confirmPassword?.message}
+          {...register("confirmPassword")}
+        />
 
-      <DOBPicker control={control} name={"DOB"} error={errors.DOB?.message} />
+        <CheckboxField
+          control={control}
+          name="acceptTerms"
+          label="I acknowledge that I have reviewed and agree to follow the company policy."
+          error={errors.acceptTerms?.message}
+        />
 
-      <InputField
-        label="Password"
-        placeholder="Enter Password"
-        type="password"
-        error={errors.password?.message}
-        {...register("password")}
-      />
+        <Link className={`${style.signupLink}`} to={"/login"} replace>
+          Already a member login here
+        </Link>
 
-      <InputField
-        label="Confirm Password"
-        placeholder="Enter Passward Again"
-        type="text"
-        error={errors.confirmPassword?.message}
-        {...register("confirmPassword")}
-      />
-
-      <CheckboxField label="I acknowledge that I have reviewed and agree to follow the company policy." />
-
-      <Button>Register</Button>
-    </form>
+        <Button>Register</Button>
+      </form>
+    </div>
   );
 }

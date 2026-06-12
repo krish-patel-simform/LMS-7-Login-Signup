@@ -1,10 +1,10 @@
 import "./App.css";
-import SignupPage from "./pages/SignupPage";
+import RouersProvider from "./routes/RouersProvider";
 
 function App() {
   return (
     <>
-      <SignupPage />
+      <RouersProvider />
     </>
   );
 }

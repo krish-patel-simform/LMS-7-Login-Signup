@@ -1,20 +1,72 @@
 import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 
-type Props = {
+import {
+  Controller,
+  type Control,
+  type FieldPath,
+  type FieldValues,
+} from "react-hook-form";
+
+type CheckboxUIProps = {
   label: string;
+  error?: string;
+  checked?: boolean;
+  onCheckedChange: (checked: boolean | "indeterminate") => void;
 };
 
-export function CheckboxField({ label, ...rest }: Props) {
+type CheckboxFieldProps<T extends FieldValues> = {
+  control: Control<T>;
+  name: FieldPath<T>;
+  label: string;
+  error?: string;
+};
+
+export function CheckboxField<T extends FieldValues>({
+  control,
+  name,
+  label,
+  error,
+}: CheckboxFieldProps<T>) {
   return (
-    <FieldGroup className="mx-auto w-56">
+    <Controller
+      control={control}
+      name={name}
+      render={({ field }) => (
+        <CheckboxUI
+          checked={field.value}
+          onCheckedChange={(checked) => field.onChange(checked === true)}
+          label={label}
+          error={error}
+        />
+      )}
+    />
+  );
+}
+
+function CheckboxUI({
+  checked,
+  onCheckedChange,
+  label,
+  error,
+}: CheckboxUIProps) {
+  return (
+    <FieldGroup className="">
       <Field orientation="horizontal">
         <Checkbox
-          {...rest}
           id="terms-checkbox-basic"
-          name="terms-checkbox-basic"
+          checked={checked}
+          onCheckedChange={onCheckedChange}
         />
+
         <FieldLabel htmlFor="terms-checkbox-basic">{label}</FieldLabel>
+
+        <FieldError>{error}</FieldError>
       </Field>
     </FieldGroup>
   );

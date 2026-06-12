@@ -58,6 +58,9 @@ export const signupSchema = z
         /[^A-Za-z0-9]/,
         "Password must contain at least one special character",
       ),
+    acceptTerms: z.boolean().refine((value) => value === true, {
+      message: "You must accept the terms and condition",
+    }),
   })
   .refine(
     (data) => {
