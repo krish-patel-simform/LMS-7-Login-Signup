@@ -5,6 +5,24 @@ import { InputField } from "../ui/InputField";
 import { signupSchema, type SignupSchema } from "./signupSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FieldTextarea } from "../ui/FieldTextArea";
+import { SelectField, type Option } from "../ui/SelectField";
+import { CheckboxField } from "../ui/CheckboxField";
+// import { DOBPicker } from "../ui/DOBPicker";
+
+const GENDER_OPTIONS: Option[] = [
+  {
+    value: "male",
+    label: "Male",
+  },
+  {
+    value: "female",
+    label: "Female",
+  },
+  {
+    value: "other",
+    label: "Other",
+  },
+];
 
 export default function SignUp() {
   const {
@@ -70,6 +88,38 @@ export default function SignUp() {
         error={errors.age?.message}
         {...register("age")}
       />
+
+      <SelectField
+        label="Gender"
+        placeholder="Select your gender"
+        options={GENDER_OPTIONS}
+      />
+
+      <InputField
+        label="Contact Number"
+        placeholder="Enter Contact Number"
+        type="number"
+        error={errors.contactNumber?.message}
+      />
+
+      {/* <DOBPicker {...register("DOB")} /> */}
+
+      <InputField
+        label="Password"
+        placeholder="Enter Password"
+        type="password"
+        error={errors.password?.message}
+        {...register("password")}
+      />
+
+      <InputField
+        label="Confirm Password"
+        placeholder="Enter Passward Again"
+        type="text"
+        error={errors.confirmPassword?.message}
+      />
+
+      <CheckboxField label="I acknowledge that I have reviewed and agree to follow the company policy." />
 
       <Button>Register</Button>
     </div>

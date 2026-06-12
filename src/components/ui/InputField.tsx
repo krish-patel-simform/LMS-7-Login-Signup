@@ -1,4 +1,4 @@
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 type Props = {
@@ -19,7 +19,7 @@ export function InputField({
     <Field>
       <FieldLabel htmlFor={label}>{label}</FieldLabel>
       <Input id={label} type={type} placeholder={placeholder} {...rest} />
-      <FieldDescription>{error}</FieldDescription>
+      <FieldError>{error}</FieldError>
     </Field>
   );
 }
