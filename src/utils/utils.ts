@@ -16,6 +16,7 @@ export function storedNewUser(data: SignupSchema) {
 
   const id = crypto.randomUUID();
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { confirmPassword, acceptTerms, ...rest } = data;
 
   const newUser: StoredUser = {
@@ -37,4 +38,19 @@ export function fetchUser(email: string) {
 
 export function getActiveUser() {
   return localStorage.getItem("activeUser");
+}
+
+export function getUserById(id: string) {
+  const storedUsers: StoredUser[] = JSON.parse(
+    localStorage.getItem("users") || "[]",
+  );
+  const user = storedUsers.find((user) => user.id === id);
+
+  if (!user) throw new Error("User Does not Exist");
+
+  return user;
+}
+
+export function removeActiveUser() {
+  localStorage.removeItem("activeUser");
 }
