@@ -1,5 +1,4 @@
 import type { SignupSchema } from "@/components/Signup/signupSchema";
-
 export type StoredUser = Omit<
   SignupSchema,
   "confirmPassword" | "acceptTerms"
@@ -16,24 +15,35 @@ export function storedNewUser(data: SignupSchema) {
 
   const id = crypto.randomUUID();
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { confirmPassword, acceptTerms, ...rest } = data;
-
   const newUser: StoredUser = {
     id,
-    ...rest,
+    address: data.address,
+    firstName: data.firstName,
+    lastName: data.lastName,
+    city: data.city,
+    email: data.email,
+    contactNumber: data.contactNumber,
+    DOB: data.DOB,
+    gender: data.gender,
+    password: data.password,
+    state: data.state,
+    age: data.age,
   };
 
   localStorage.setItem("users", JSON.stringify([...storedUsers, newUser]));
   //   setActiveUser(id);
 }
 
-export function fetchUser(email: string) {
+export function fetchUser(email: string, password: string) {
   const storedUsers: StoredUser[] = JSON.parse(
     localStorage.getItem("users") || "[]",
   );
 
-  return storedUsers.find((user) => user.email === email);
+  const user = storedUsers.find((user) => user.email === email);
+
+  if (user && user.password === password) {
+    return user;
+  } else return undefined;
 }
 
 export function getActiveUser() {
@@ -54,3 +64,5 @@ export function getUserById(id: string) {
 export function removeActiveUser() {
   localStorage.removeItem("activeUser");
 }
+
+export function CheckUserIsAuthenticated() {}

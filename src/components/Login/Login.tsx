@@ -26,10 +26,10 @@ export default function Login() {
   const onSubmit: SubmitHandler<LoginSchema> = (data) => {
     console.log(data);
 
-    const user = fetchUser(data.email);
+    const user = fetchUser(data.email, data.password);
 
     if (!user) {
-      alert("No user exist with this email");
+      alert("No user exist with this email or password");
       return;
     }
 
