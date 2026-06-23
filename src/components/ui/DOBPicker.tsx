@@ -56,7 +56,9 @@ function DOBPickerUI({ onChange, value, error }: DOBPickerUIProps) {
 
   return (
     <Field className="w-full">
-      <FieldLabel htmlFor="date">Date of birth</FieldLabel>
+      <FieldLabel required={true} htmlFor="date">
+        Date of birth
+      </FieldLabel>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
@@ -71,6 +73,7 @@ function DOBPickerUI({ onChange, value, error }: DOBPickerUIProps) {
           <Calendar
             mode="single"
             selected={value}
+            disabled={(day) => day > new Date()}
             defaultMonth={value}
             captionLayout="dropdown"
             onSelect={(date) => {

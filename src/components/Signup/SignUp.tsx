@@ -14,8 +14,9 @@ import { CheckboxField } from "../ui/CheckboxField";
 import { DOBPicker } from "../ui/DOBPicker";
 // import { DOBPicker } from "../ui/DOBPicker";
 
-import { Link, useNavigate } from "react-router";
+import { Link, useBlocker, useNavigate } from "react-router";
 import { storedNewUser } from "@/utils/utils";
+import { useEffect } from "react";
 
 const GENDER_OPTIONS: Option[] = [
   {
@@ -39,12 +40,24 @@ export default function SignUp() {
     control,
     reset,
     watch,
-    formState: { errors, isValid },
+    trigger,
+    formState: { errors, isValid, isDirty },
   } = useForm<SignupSchema>({
     resolver: zodResolver(signupSchema),
     mode: "onChange",
     defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      city: "",
+      state: "",
+      address: "",
+      contactNumber: "",
       gender: "male",
+      age: 0,
+      DOB: undefined,
+      password: "",
+      confirmPassword: "",
       acceptTerms: false,
     },
   });
@@ -65,6 +78,38 @@ export default function SignUp() {
     console.log(error);
   };
 
+  const blocker = useBlocker(isDirty);
+
+  useEffect(() => {
+    function showAlert(e: BeforeUnloadEvent) {
+      if (isDirty) {
+        e.preventDefault();
+        e.returnValue = "You have unsaved changes. Leave?";
+      }
+    }
+
+    window.addEventListener("beforeunload", showAlert);
+
+    if (blocker.state === "blocked") {
+      const leave = window.confirm("You have unsaved changes. Leave?");
+
+      if (leave) {
+        blocker.proceed();
+      } else {
+        blocker.reset();
+      }
+    }
+
+    return () => {
+      window.removeEventListener("beforeunload", showAlert);
+    };
+  }, [blocker, isDirty]);
+
+  const password = watch("password");
+  useEffect(() => {
+    if (password) trigger("confirmPassword");
+  }, [password, trigger]);
+
   return (
     <div className={`${style.signupContaiiner}`}>
       <h1 className={`${style.signupHeader}`}>User Registration</h1>
@@ -79,6 +124,7 @@ export default function SignUp() {
             placeholder="First Name"
             error={errors.firstName?.message}
             {...register("firstName")}
+            required={true}
           />
 
           <InputField
@@ -87,6 +133,7 @@ export default function SignUp() {
             placeholder="Last Name"
             error={errors.lastName?.message}
             {...register("lastName")}
+            required={true}
           />
         </div>
 
@@ -96,6 +143,7 @@ export default function SignUp() {
           placeholder="Enter Email"
           error={errors.email?.message}
           {...register("email")}
+          required={true}
         />
 
         <div className={`${style.signupSection}`}>
@@ -105,6 +153,7 @@ export default function SignUp() {
             placeholder="Enter City"
             error={errors.city?.message}
             {...register("city")}
+            required={true}
           />
 
           <InputField
@@ -113,6 +162,7 @@ export default function SignUp() {
             placeholder="Enter State"
             error={errors.state?.message}
             {...register("state")}
+            required={true}
           />
         </div>
 
@@ -120,6 +170,7 @@ export default function SignUp() {
           label="Address"
           placeholder="EnterAddress"
           error={errors.address?.message}
+          required={true}
           {...register("address")}
         />
         <div className={`${style.signupSection}`}>
@@ -128,6 +179,7 @@ export default function SignUp() {
             placeholder="Enter Contact Number"
             type="text"
             error={errors.contactNumber?.message}
+            required={true}
             {...register("contactNumber")}
           />
           <SelectField
@@ -147,6 +199,7 @@ export default function SignUp() {
             placeholder="Enter Age"
             error={errors.age?.message}
             {...register("age", { valueAsNumber: true })}
+            required={true}
           />
           <DOBPicker
             control={control}
@@ -161,6 +214,7 @@ export default function SignUp() {
           type="password"
           error={errors.password?.message}
           {...register("password")}
+          required={true}
         />
 
         <InputField
@@ -169,6 +223,7 @@ export default function SignUp() {
           type="text"
           error={errors.confirmPassword?.message}
           {...register("confirmPassword")}
+          required={true}
         />
 
         <CheckboxField

@@ -54,6 +54,7 @@ export default function Login() {
           type="email"
           placeholder="Enter your email"
           error={errors.email?.message}
+          required={true}
           {...register("email")}
         />
 
@@ -62,6 +63,7 @@ export default function Login() {
           label="Password"
           placeholder="Enter your password"
           error={errors.password?.message}
+          required={true}
           {...register("password")}
         />
 

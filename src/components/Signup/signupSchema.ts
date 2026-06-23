@@ -35,7 +35,7 @@ export const signupSchema = z
         /^[6-9]{1}\d{9}$/,
         "Contact number must be a valid 10-digit Indian mobile number",
       ),
-    DOB: z.date(),
+    DOB: z.date().max(new Date(), { message: "DOB can not be future date" }),
     password: z
       .string()
       .min(8, "Password must be at least 8 characters")
@@ -58,7 +58,11 @@ export const signupSchema = z
         /[^A-Za-z0-9]/,
         "Password must contain at least one special character",
       ),
-    acceptTerms: z.boolean("You must accept the terms and condition"),
+    acceptTerms: z
+      .boolean("You must accept the terms and condition")
+      .refine((data) => data === true, {
+        message: "You must accept the terms and condition",
+      }),
   })
   .refine(
     (data) => {

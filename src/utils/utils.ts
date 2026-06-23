@@ -43,7 +43,7 @@ export function fetchUser(email: string, password: string) {
 
   if (user && user.password === password) {
     return user;
-  } else return undefined;
+  }
 }
 
 export function getActiveUser() {
