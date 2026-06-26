@@ -1,0 +1,21 @@
+@reference 'tailwindcss';
+
+.profileContainer {
+  @apply flex gap-4 border rounded-2xl shadow-2xl p-4;
+}
+
+.profileIconContainer {
+  @apply flex flex-col gap-4;
+}
+
+.profileIcon {
+  @apply flex flex-col items-center;
+}
+
+.profileContent {
+  @apply flex flex-col gap-4 p-4;
+}
+
+.profileContentSection {
+  @apply flex justify-between gap-8;
+}
