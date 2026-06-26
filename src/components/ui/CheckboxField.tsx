@@ -64,7 +64,9 @@ function CheckboxUI({
           onCheckedChange={onCheckedChange}
         />
 
-        <FieldLabel htmlFor="terms-checkbox-basic">{label}</FieldLabel>
+        <FieldLabel required={true} htmlFor="terms-checkbox-basic">
+          {label}
+        </FieldLabel>
 
         <FieldError>{error}</FieldError>
       </Field>

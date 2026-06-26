@@ -18,7 +18,9 @@ export function FieldTextarea({ label, placeholder, error, ...rest }: Props) {
     <FieldSet className="w-full">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor={label}>{label}</FieldLabel>
+          <FieldLabel required={true} htmlFor={label}>
+            {label}
+          </FieldLabel>
           <Textarea id={label} placeholder={placeholder} rows={4} {...rest} />
           <FieldError>{error}</FieldError>
         </Field>

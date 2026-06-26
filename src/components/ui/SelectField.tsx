@@ -44,7 +44,9 @@ export function SelectField<T extends FieldValues>({
       control={control}
       render={({ field }) => (
         <Field>
-          <FieldLabel htmlFor={label}>{label}</FieldLabel>
+          <FieldLabel required htmlFor={label}>
+            {label}
+          </FieldLabel>
           <Select value={field.value} onValueChange={field.onChange}>
             <SelectTrigger className="w-full">
               <SelectValue placeholder={placeholder} />
